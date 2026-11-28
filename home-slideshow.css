@@ -1,0 +1,38 @@
+/* Pictures fill ONLY the hero background, behind the 3D orbit and title. */
+.orbital-hero[data-hero-background] {
+  /* Lower = stronger pictures; higher = a whiter background. Use 0 to 1. */
+  --hero-photo-wash: .20;
+  --hero-photo-shade: .12;
+  isolation: isolate;
+}
+.hero-photo-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #eef2f8;
+  pointer-events: none;
+}
+.hero-photo-background > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-photo-background > img.is-active { opacity: 1; }
+.hero-photo-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(12 22 43 / var(--hero-photo-shade)), rgb(12 22 43 / var(--hero-photo-shade))), rgb(255 255 255 / var(--hero-photo-wash));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-background > img { transition: none; }
+}

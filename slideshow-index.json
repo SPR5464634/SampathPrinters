@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "mode": "snapshot",
+  "images": [
+    {
+      "src": "assets/slideshow/4205670.jpg?v=1792300034005880900-66102",
+      "filename": "4205670.jpg"
+    },
+    {
+      "src": "assets/slideshow/4492561.jpg?v=1792299993750117900-215388",
+      "filename": "4492561.jpg"
+    },
+    {
+      "src": "assets/slideshow/5757513.jpg?v=1792299999970289300-377100",
+      "filename": "5757513.jpg"
+    },
+    {
+      "src": "assets/slideshow/5757522.jpg?v=1792300006258906600-94171",
+      "filename": "5757522.jpg"
+    },
+    {
+      "src": "assets/slideshow/5757590.jpg?v=1792300012982508700-256999",
+      "filename": "5757590.jpg"
+    },
+    {
+      "src": "assets/slideshow/5757611.jpg?v=1792300021210618600-280525",
+      "filename": "5757611.jpg"
+    },
+    {
+      "src": "assets/slideshow/5757620.jpg?v=1792300027274314100-231395",
+      "filename": "5757620.jpg"
+    },
+    {
+      "src": "assets/slideshow/836502809_122105207589495242_5019265702981076885_n.jpg?v=1792300088916968000-133429",
+      "filename": "836502809_122105207589495242_5019265702981076885_n.jpg"
+    }
+  ]
+}

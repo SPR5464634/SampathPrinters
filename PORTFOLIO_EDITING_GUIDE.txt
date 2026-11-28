@@ -1,0 +1,218 @@
+SAMPATH PRINTERS - WEBSITE & PORTFOLIO EDITING GUIDE
+Open this file in Windows Notepad. Keep a backup before making changes.
+
+1. OPEN THE WEBSITE
+
+Extract Sampath_Printers_Premium_Website.zip first.
+Open the sampath-premium folder and double-click index.html.
+You can browse Home, Portfolio, About us and Contact us without installing
+anything. The included five designs already appear in the portfolio.
+The homepage ring can be dragged, moved with the arrow buttons, or paused.
+People who prefer reduced motion start with the ring paused.
+
+To put this into your existing website, copy everything INSIDE sampath-premium
+into the folder containing your current index.html. Replace the old files.
+Back up your old website first, so you can return to it if needed.
+
+2. THE ONE PORTFOLIO FOLDER TO REMEMBER
+
+All portfolio designs belong inside:
+  assets/portfolio/
+
+Each immediate folder inside it becomes a category on the portfolio page.
+The category block is created automatically from that folder's name.
+Its picture starts blurred and clears on hover or keyboard focus.
+On a phone, covers stay clear because phones do not have mouse hover.
+
+For example:
+  assets/portfolio/Visiting Cards/
+  assets/portfolio/Bill Books/
+  assets/portfolio/Wedding Invitations/
+
+Put the actual image files directly inside the matching category folder.
+Do not put the files in another folder inside that category.
+
+3. MAKE CHANGES APPEAR AUTOMATICALLY ON YOUR PC
+
+Install Python 3.9 or newer once from:
+  https://www.python.org/downloads/
+On Windows, enable "Add Python to PATH" during installation.
+
+Then double-click START-PORTFOLIO.bat in the website folder.
+A command window stays open, and the website opens in your browser.
+Use the Portfolio tab. The local address starts with:
+  http://127.0.0.1:8000/
+
+KEEP THAT COMMAND WINDOW OPEN while working.
+The portfolio page checks for folder and image changes every four seconds.
+
+You now only need to:
+  - Create a category folder.
+  - Copy images into it.
+  - Look at the browser: the category and images appear automatically.
+
+You do not edit HTML, tabs, a JavaScript image list or category lists.
+Closing the command window stops automatic updates. Run the BAT file again
+next time you work on the site. The local server only runs on your own PC;
+it does not publish files to the internet.
+
+If port 8000 is busy, open a terminal in the website folder and run:
+  python portfolio_server.py --port 8001
+
+On macOS or Linux, the command may be:
+  python3 portfolio_server.py
+
+4. ADD MORE DESIGNS TO AN EXISTING CATEGORY
+
+Example: you made a new visiting card design.
+
+  a. Export it as a JPG, PNG, WEBP or another supported image.
+  b. Open assets/portfolio/Visiting Cards/.
+  c. Copy the new image into that folder.
+  d. With the local server running, it appears in about four seconds.
+
+Supported file extensions:
+  .jpg  .jpeg  .jfif  .png  .webp  .gif  .avif
+Uppercase extensions work too, such as .JPG.
+PDF, Photoshop and Illustrator files must first be exported as images.
+The gallery displays your image without cropping the full design.
+Click Preview to see it larger.
+
+5. CREATE A COMPLETELY NEW CATEGORY
+
+Example: you want a Labels category.
+
+  a. Open assets/portfolio/.
+  b. Create a new folder named Labels.
+  c. Put your label design images directly inside Labels.
+
+A clickable Labels block appears automatically.
+The sidebar gets a Labels entry too.
+You do not create a new HTML page.
+Even an empty folder gets a block, with a "new work coming soon" message.
+Normal names with spaces and Sinhala characters are supported.
+
+A local gallery address can look like:
+  http://127.0.0.1:8000/portfolio/Visiting%20Cards
+The browser writes spaces as %20. You still name the real folder Visiting Cards.
+
+6. CHANGE A CATEGORY NAME OR REMOVE A CATEGORY
+
+Rename the folder under assets/portfolio.
+For example, rename Promotional Flyers to Flyers and Posters.
+The displayed title changes automatically while the local server is running.
+
+To remove a category, move its folder outside assets/portfolio or delete it.
+Moving it elsewhere keeps a backup of your designs.
+Renaming or deleting a category changes its gallery link, so update any links
+you have already shared with customers.
+
+7. CHANGE DESIGN NAMES AND COVER PICTURES
+
+For new images, the filename normally becomes the design title:
+  Blue_Visiting_Card.jpg -> Blue Visiting Card
+
+The five supplied designs already have clearer titles in portfolio-details.json.
+To change one of those titles, open portfolio-details.json in Notepad and edit
+the text after "title" for that design. Keep the quotation marks and commas.
+
+Example entry:
+  "Visiting Cards/1-01.png": {
+    "title": "My new visiting card title"
+  }
+
+Adding an entry here is OPTIONAL. A new image still appears without one.
+If you rename an image with a custom title, also update that entry's filename
+or allow the new filename to supply the title instead.
+
+The newest image is normally the category cover.
+To choose a specific cover, name that image cover.jpg, cover.png, cover.webp,
+or another supported extension. It remains visible in the gallery as well.
+
+8. IF YOU WANT TO OPEN HTML DIRECTLY WITHOUT THE SERVER
+
+Double-clicking index.html displays the saved portfolio snapshot.
+A normal browser opened this way cannot discover new folders on your PC.
+
+After adding, deleting, renaming or editing portfolio images:
+  a. Double-click UPDATE-PORTFOLIO.bat.
+  b. Wait for the "Updated snapshot" message.
+  c. Refresh portfolio.html in your browser.
+
+The updater requires Python and rebuilds:
+  portfolio-index.js
+  portfolio-index.json
+
+If your browser still shows the old image, press Ctrl+F5.
+For continuous automatic updates, use START-PORTFOLIO.bat instead.
+
+9. CHANGE THE HOMEPAGE RING OR SELECTED IMAGES
+
+Homepage feature images are kept separately inside assets/orbit/ so removing
+or renaming a portfolio image does not break the homepage.
+
+The real featured designs use these files:
+  visiting-card-01.png
+  visiting-card-02.png
+  visiting-card-03.png
+  bill-book-01.png
+  bill-book-02.jfif
+
+Replace one with a new image of the SAME name to change it easily.
+Keep the actual file format consistent with its extension.
+To use a different filename, edit the matching image src in index.html.
+The four SVG studio studies in the ring are decorative print concepts;
+they are not added to the customer portfolio galleries.
+
+To change the main heading, open index.html in Notepad and search for:
+  SAMPATH<br><span>PRINTERS</span>
+Edit those words carefully, leaving the tags around them in place.
+
+10. CONTACT DETAILS
+
+Both supplied phone numbers are on the Contact us page:
+  077 824 0004
+  076 766 2863
+
+The order buttons and floating WhatsApp button use:
+  https://api.whatsapp.com/send/?phone=94778240004
+
+Facebook uses:
+  https://www.facebook.com/profile.php?id=61594844864185
+
+The enquiry form prepares a message in WhatsApp. The customer reviews and
+sends it there. It does not send a message or place an order on its own.
+Contact text is in contact.html. Site-wide details are also in the footer
+of each HTML file; WhatsApp form/order destinations are in app.js and
+portfolio.js. If you change the number later, search the website folder for
+94778240004 and replace it consistently.
+
+11. PUT THE WEBSITE ONLINE
+
+PHP hosting:
+Upload the website HTML, CSS and JavaScript files, portfolio-details.json,
+both portfolio-index files, portfolio-data.php, the portfolio routing folder,
+and the complete assets folder. The host needs PHP 8 or newer for automatic
+folder discovery. Add new categories and images through your hosting uploader.
+The online portfolio discovers files on that hosting, not files left on your PC.
+
+Static-only hosting:
+Run UPDATE-PORTFOLIO.bat after changing categories or images, then upload the
+updated index files and assets. Static hosting cannot scan folders on demand.
+
+Do not upload the Python script, BAT launchers or this guide to a public host.
+No account, shopping cart, payment service or database is needed for browsing.
+
+12. QUICK TROUBLESHOOTING
+
+No new images: check assets/portfolio, the category folder and file extension.
+Updates stopped: restart START-PORTFOLIO.bat and keep its window open.
+Opening a file inside the ZIP: extract the whole ZIP first.
+Old snapshot in direct-file view: run UPDATE-PORTFOLIO.bat and refresh.
+No server wanted: the included designs still work from index.html directly.
+Blank or broken design: check the file is a real exported image, not a renamed
+PDF/PSD or a shortcut. Hidden files, symlinks and deeper subfolders are ignored.
+
+The visual site uses style.css and portfolio.css. The main brand colours are
+near the beginning of style.css: --navy, --blue, --red, --paper and --wash.
+The supplied Orbital 2167 template by Tooplate informed the 3D interaction.

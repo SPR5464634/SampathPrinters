@@ -1,0 +1,99 @@
+SAMPATH PRINTERS - AUTOMATIC BACKGROUND SLIDESHOW
+===============================================
+
+ADD PICTURES - NO HTML EDITING
+Put JPG, JPEG, JFIF, PNG, WEBP, GIF or AVIF images directly in:
+  assets/slideshow/
+
+Use any filenames. The slideshow discovers additions, removals and renamed
+pictures automatically. It checks every 4 seconds while the top section is
+visible. New pictures join the rotation; each picture stays for 5 seconds.
+Only files directly inside this folder are used, not subfolders.
+Pictures are ordered by filename: 1, 2, 3 ... 10. Use numbers for your order.
+Hidden files and shortcuts/symlinks are ignored. SVG is not included.
+Three example pictures are included; delete or replace them whenever wanted.
+
+The pictures stay behind the 3D orbit and title. The background is now a
+little darker. The existing Pause motion / Play motion button controls it.
+
+INSTALL THIS UPDATE
+1. Back up your current website folder.
+2. Extract this ZIP into your existing website folder, where index.html is.
+3. Replace the included HTML, slideshow files and portfolio_server.py.
+4. MERGE the assets folder. Keep all other images, pages and site files.
+5. This ZIP is an update; it still needs your original style.css, app.js,
+   orbital.js, portfolio pages and other website files.
+
+VIEW AUTOMATIC CHANGES ON YOUR PC
+1. Python 3.9 or newer is required (no extra packages).
+2. If the previous local server is open, stop it with Ctrl+C first.
+3. Double-click START-WEBSITE.bat in the website's main folder.
+4. Your homepage opens in the browser at:
+     http://127.0.0.1:8000/index.html
+5. Keep the command window open.
+6. Drop pictures into assets/slideshow. They join the background rotation.
+7. Delete a picture to remove it. No HTML change and no browser refresh needed.
+
+Your existing START-PORTFOLIO.bat also works with the updated server, and
+portfolio folders still update automatically. Run only one launcher at once.
+If port 8000 is busy, run this in the website folder instead:
+  python portfolio_server.py --port 8001
+
+If Python is missing, install it from https://www.python.org/downloads/
+and enable Add Python to PATH, then run START-WEBSITE.bat again.
+
+AUTOMATIC CHANGES ON YOUR LIVE WEBSITE
+Your hosting needs PHP 8 or newer.
+Upload these site files into the same folder as your existing index.html:
+  index.html
+  home-slideshow.css
+  home-slideshow.js
+  slideshow-data.php
+  slideshow-index.js
+  slideshow-index.json
+  assets/slideshow/ (the folder and its images)
+
+Keep the Python script, BAT files and this guide on your PC.
+Then upload any new image to assets/slideshow through the hosting File
+Manager or FTP. It joins the slideshow automatically; do not edit HTML.
+A picture added only on your PC is not online until uploaded to the host.
+
+DOUBLE-CLICKING INDEX.HTML / STATIC HOSTING
+A browser cannot scan your PC folders when opening HTML directly.
+The included snapshot still shows the saved images, but automatic discovery
+needs START-WEBSITE.bat locally or PHP hosting online.
+For direct HTML viewing or a static host, run UPDATE-IMAGES.bat after changing
+images. It rebuilds both slideshow and portfolio snapshots. For a static
+host, upload the updated snapshot files and images too.
+
+MAKE THE BACKGROUND DARKER / LIGHTER
+Open home-slideshow.css. Near the top:
+  --hero-photo-wash: .20;
+  --hero-photo-shade: .12;
+
+wash = white overlay. Increase it, e.g. .35, for a lighter background.
+shade = dark overlay. Increase it, e.g. .22, for a darker background.
+Use values between 0 and 1. The title keeps its white glow for readability.
+You only change these values if you want a different appearance.
+
+CHANGE HOW FAST PICTURES FADE
+In index.html find data-background-delay="5000".
+5000 = 5 seconds. Use 8000 for 8 seconds. Minimum 2000.
+New files are checked every 4 seconds regardless of this rotation speed.
+Reduced-motion users keep a still background, and hidden tabs stop updating.
+
+PICTURE TIPS
+Landscape pictures around 1920 x 1080 work well. The hero fills the screen,
+so edges crop on phones and different screen sizes. Keep key content near
+the centre and compress large pictures so they load quickly.
+If old CSS/JS is cached after installation, press Ctrl+F5 once.
+
+CHECKING THE LIVE SCANNER
+Open your website address followed by /slideshow-data.php.
+It should show JSON with mode: live and a list of your image filenames.
+If PHP code downloads or an error page appears, check PHP hosting setup.
+
+VERIFICATION
+Folder addition, removal, filename order, snapshots, scanner responses and
+slideshow refresh behavior were checked locally. A PHP runtime and visual
+browser preview were unavailable in the build environment.
